@@ -1,25 +1,13 @@
 import streamlit as st
-
-st.title("Sentinel-2 Downloader")
-
-start_date = st.date_input("Tanggal Awal")
-end_date = st.date_input("Tanggal Akhir")
-
-cloud = st.slider(
-    "Cloud Percentage",
-    0,
-    100,
-    20
-)
-
-uploaded_file = st.file_uploader(
-    "Upload AOI",
-    type=["geojson", "shp", "zip"]
-)
-
+from google.oauth2 import service_account
 import ee
 
-ee.Initialize(project='ee-thoriqbaihaqi00')
+credentials = service_account.Credentials.from_service_account_info(
+    st.secrets["gcp_service_account"],
+    scopes=["https://www.googleapis.com/auth/cloud-platform"],
+)
+
+ee.Initialize(credentials, project='ee-thoriqbaihaqi00')
 
 import geopandas as gpd
 
